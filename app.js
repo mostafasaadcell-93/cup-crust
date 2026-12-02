@@ -25,54 +25,24 @@ function intro() {
   try { sessionStorage.setItem('cc-intro', '1'); } catch (e) {}
   if (reduce) { el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }).onfinish = () => { el.remove(); ready(); }; return; }
   H.classList.add('lock');
-  const anims = [];
-  const A = (node, kf, o) => { const a = node.animate(kf, { fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)', ...o }); anims.push(a); return a; };
-  const paths = $$('.d', el);
-  paths.forEach((p, i) => {
-    const L = p.getTotalLength();
-    p.style.strokeDasharray = L;
-    A(p, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 700, delay: 80 + i * 75, easing: 'cubic-bezier(.65,0,.35,1)' });
+  const E = 'cubic-bezier(.16,1,.3,1)';
+  const A = (n, kf, o) => n.animate(kf, { fill: 'both', easing: E, ...o });
+  $$('.d', el).forEach((p, i) => {
+    const L = p.getTotalLength(); p.style.strokeDasharray = L;
+    A(p, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1100, delay: 100 + i * 90, easing: 'cubic-bezier(.65,0,.35,1)' });
   });
-  $$('text', el).forEach((t, i) => A(t, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 650 + i * 120 }));
-  const line = $('.i-line', el), coin = $('.coin', el), badge = $('.i-badge', el);
-  line.style.transformOrigin = '50% 50%';
-  $$('.front,.back', coin).forEach(f => A(f, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 1150 }));
-  A(line, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 1350 });
-  A(coin, [{ transform: 'rotateY(0) scale(1)' }, { transform: 'rotateY(180deg) scale(1.1)', offset: .5 }, { transform: 'rotateY(360deg) scale(1.16)' }], { duration: 900, delay: 1650, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
-
-  // checker tiles
-  const tiles = $('.i-tiles', el);
-  const vw = innerWidth, vh = innerHeight;
-  const cols = vw < 640 ? 5 : 9, size = Math.ceil(vw / cols), rows = Math.ceil(vh / size) + 1;
-  tiles.style.gridTemplateColumns = `repeat(${cols},${size}px)`;
-  tiles.style.gridAutoRows = size + 'px';
-  const frag = document.createDocumentFragment();
-  const cx = (cols - 1) / 2, cy = (rows - 1) / 2;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const i = document.createElement('i');
-    if (cols % 2 === 0 && r % 2) i.style.background = ((r * cols + c) % 2) ? 'var(--cream)' : 'var(--green)';
-    i.dataset.d = Math.hypot(c - cx, r - cy);
-    i.dataset.g = c + r;
-    frag.appendChild(i);
-  }
-  tiles.appendChild(frag);
-  const T0 = 2450, maxD = Math.hypot(cx, cy), maxG = cols + rows;
-  $$('i', tiles).forEach(t => {
-    A(t, [{ transform: 'scale(0) rotate(45deg)' }, { transform: 'scale(1.02) rotate(0)' }], { duration: 380, delay: T0 + (t.dataset.d / maxD) * 260 });
-    A(t, [{ transform: 'scale(1.02) rotate(0)' }, { transform: 'scale(0) rotate(-90deg)' }], { duration: 520, delay: T0 + 760 + (t.dataset.g / maxG) * 520, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' });
-  });
-  A(badge, [{ opacity: 1 }, { opacity: 0, transform: 'scale(.8)' }], { duration: 300, delay: T0 + 500 });
-  A(el, [{ backgroundColor: 'rgba(245,234,212,1)' }, { backgroundColor: 'rgba(245,234,212,0)' }], { duration: 10, delay: T0 + 700 });
-  let finished = false;
-  const finish = () => {
-    if (finished) return; finished = true;
-    clearTimeout(tm);
-    el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).onfinish = () => el.remove();
-    ready();
-  };
-  const tm = setTimeout(finish, T0 + 760 + 520 + 560);
-  setTimeout(heroIn, T0 + 700);
-  $('.i-skip', el).onclick = () => { anims.forEach(a => a.cancel()); finish(); };
+  A($('.i-logo', el), [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 1350 });
+  A($('.i-line', el), [{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 1500 });
+  A($('.i-word', el), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, delay: 1500 });
+  A($('.i-tag', el), [{ opacity: 0, letterSpacing: '.6em' }, { opacity: 1, letterSpacing: '.4em' }], { duration: 1200, delay: 1700 });
+  const out = 2900;
+  [...el.children].forEach((c, i) => A(c, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-24px)' }], { duration: 600, delay: out + i * 60, easing: 'cubic-bezier(.7,0,.84,0)', fill: 'forwards' }));
+  A(el, [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 1100, delay: out + 350, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+  let done = false;
+  const finish = () => { if (done) return; done = true; el.remove(); ready(); };
+  setTimeout(heroIn, out + 600);
+  setTimeout(finish, out + 1500);
+  el.addEventListener('click', () => { el.getAnimations({ subtree: true }).forEach(a => a.cancel()); finish(); });
 }
 
 /* ---------------- reveals ---------------- */
@@ -85,14 +55,13 @@ function splitWrites() {
   });
 }
 function reveals() {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
-  $$('.beat,.writes').forEach(b => io.observe(b));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.scene:not(#hero) .copy>*').forEach((c, i) => { c.classList.add('reveal'); c.style.transitionDelay = (Array.prototype.indexOf.call(c.parentNode.children, c) * 0.1) + 's'; io.observe(c); });
+  $$('.writes').forEach(b => io.observe(b));
 }
 
 /* ---------------- header theme ---------------- */
 const top = $('#top');
-const phone = matchMedia('(max-width: 640px)');
-const beatsEl = $$('.scene .beat');
 let secs = [];
 function measure() { secs = $$('main > section').map(s => ({ el: s, t: s.offsetTop, b: s.offsetTop + s.offsetHeight, theme: s.dataset.theme })); }
 function onScroll() {
@@ -100,28 +69,20 @@ function onScroll() {
   const s = secs.find(s => y >= s.t && y < s.b) || secs[secs.length - 1];
   if (s && top.dataset.theme !== s.theme) top.dataset.theme = s.theme;
   top.classList.toggle('scrolled', scrollY > 30);
-  if (phone.matches) {
-    const vh = innerHeight;
-    for (const b of beatsEl) {
-      const r = b.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > vh + 50) continue;
-      b.style.setProperty('--fo', Math.min(1, Math.max(0, (r.top - vh * .42) / (vh * .16))).toFixed(3));
-    }
-  }
   spy();
 }
 
 /* ---------------- chips ---------------- */
 function chips() {
-  $$('.chips').forEach(box => {
+  $$('.sig').forEach(box => {
     box.innerHTML = box.dataset.ids.split(',').map(id => byId[id]).filter(Boolean).map(it =>
-      `<button class="chip" type="button" data-id="${it.id}">${it.img ? `<img src="${it.img}" alt="" loading="lazy">` : ''}<span>${esc(it.name)}</span><small>${money(it.price)}</small></button>`).join('');
+      `<li><button class="chip" type="button" data-id="${it.id}"><span class="n">${esc(it.name.replace(/ Pizza$/, ''))}</span><span class="dots"></span><span class="p">${money(it.price)}</span><span class="plus" aria-hidden="true">+</span></button></li>`).join('');
   });
 }
 
 /* ---------------- menu ---------------- */
 function renderMenu() {
-  $('#tabs').innerHTML = C.cats.map(c => `<button class="tab" type="button" data-cat="${c.id}"><span aria-hidden="true">${c.icon}</span>${esc(c.name)}</button>`).join('');
+  $('#tabs').innerHTML = C.cats.map(c => `<button class="tab" type="button" data-cat="${c.id}">${esc(c.name)}</button>`).join('');
   $('#cats').innerHTML = C.cats.map(c => `<section class="cat" id="cat-${c.id}" data-cat="${c.id}">
     <div class="cat-h"><h3>${esc(c.name)}</h3><p>${esc(c.tag)}</p></div>
     <div class="grid">${C.items.filter(i => i.cat === c.id).map(card).join('')}</div></section>`).join('');
@@ -183,13 +144,13 @@ function openSheet(id) {
   $('#sheet').innerHTML = `
     <div class="sh-ph">${it.img ? `<img src="${it.img}" alt="${esc(it.name)}">` : ''}<button class="x" type="button" data-close aria-label="Close">×</button></div>
     <div class="sh-in">
-      <p class="eyebrow" style="color:var(--green)">${esc(catOf[it.cat].name)}</p>
+      <p class="label">${esc(catOf[it.cat].name)}</p>
       <h3>${esc(it.name)}</h3>
       ${it.desc ? `<p class="d">${esc(it.desc)}</p>` : ''}
       <p class="pr">${money(it.price)}</p>
-      ${addons ? `<p class="opt-h">Make it yours</p><div class="opts">${C.addons.map(a => `<button class="opt" type="button" data-a="${a.id}">${esc(a.name)} <small>+${money(a.price)}</small></button>`).join('')}</div>` : ''}
+      ${addons ? `<p class="opt-h">Add-ons</p><div class="opts">${C.addons.map(a => `<button class="opt" type="button" data-a="${a.id}">${esc(a.name)} <small>+${money(a.price)}</small></button>`).join('')}</div>` : ''}
       <p class="opt-h">Special request</p>
-      <textarea id="shNote" rows="2" maxlength="140" placeholder="${it.cat === 'pizza' ? 'No onions, extra sauce…' : it.cat === 'hookah' ? 'Flavour you like…' : 'Anything we should know?'}"></textarea>
+      <textarea id="shNote" rows="2" maxlength="140" placeholder="${it.cat === 'pizza' ? 'e.g. no onions' : it.cat === 'hookah' ? 'Preferred flavour' : 'Anything we should know?'}"></textarea>
     </div>
     <div class="sh-foot">
       <div class="qty"><button type="button" data-q="-1" aria-label="Less">−</button><span id="shQ">1</span><button type="button" data-q="1" aria-label="More">+</button></div>
@@ -215,7 +176,7 @@ $('#sheet').addEventListener('click', e => {
     const key = cur.it.id + '|' + extra;
     const ex = cart.find(l => l.key === key);
     if (ex) ex.qty += cur.qty; else cart.push({ key, id: cur.it.id, name: cur.it.name, note: extra, unit: unitPrice(), qty: cur.qty });
-    save(); closeSheet(); toast(`${cur.it.name} added ✓`);
+    save(); closeSheet(); toast(`Added · ${cur.it.name}`);
     const b = $('#orderBtn'); b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 400 });
   }
 });
@@ -227,20 +188,20 @@ function renderCart() {
   const body = $('#dbody'), foot = $('#dfoot');
   if (step === 'done') return;
   if (!cart.length) {
-    body.innerHTML = `<div class="emptycart"><img src="assets/img/logo.webp" alt=""><p><b style="color:var(--green);font-size:18px">Your cup is empty.</b></p><p>Pick something from the menu and it lands here.</p></div>`;
-    foot.innerHTML = `<button class="cta" type="button" id="browse">Browse the menu</button>`;
+    body.innerHTML = `<div class="emptycart"><img src="assets/img/logo.webp" alt=""><b>Your order is empty</b><p>Choose something from the menu to begin.</p></div>`;
+    foot.innerHTML = `<button class="cta" type="button" id="browse">View the menu</button>`;
     return;
   }
   body.innerHTML = cart.map((l, i) => { const it = byId[l.id]; return `<div class="line">
       ${it.img ? `<img src="${it.img}" alt="">` : '<span class="noimg"></span>'}
       <div><b>${esc(l.name)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ''}<div class="lp">${money(l.unit * l.qty)}</div></div>
       <div class="qty sm"><button type="button" data-l="${i}" data-d="-1" aria-label="Less">−</button><span>${l.qty}</span><button type="button" data-l="${i}" data-d="1" aria-label="More">+</button></div></div>`; }).join('') +
-    `<div class="seg" role="tablist"><button type="button" data-how="delivery" class="${how === 'delivery' ? 'on' : ''}">🛵 Delivery</button><button type="button" data-how="pickup" class="${how === 'pickup' ? 'on' : ''}">🏃 Pickup</button></div>
+    `<div class="seg" role="tablist"><button type="button" data-how="delivery" class="${how === 'delivery' ? 'on' : ''}">Delivery</button><button type="button" data-how="pickup" class="${how === 'pickup' ? 'on' : ''}">Pickup</button></div>
     <div class="form">
       <label class="field"><span>Name</span><input id="fName" autocomplete="name" value="${esc(form.name)}"></label>
       <label class="field"><span>Phone</span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="70 123 456" value="${esc(form.phone)}"></label>
       ${how === 'delivery' ? `<label class="field"><span>Address</span><input id="fAddr" autocomplete="street-address" placeholder="Area, street, building, floor" value="${esc(form.addr)}"></label>
-      <button class="pin ${geo ? 'got' : ''}" type="button" id="pinBtn">${geo ? '📍 Location pinned ✓' : '📍 Pin my exact location'}</button>` : `<p style="color:var(--muted);font-size:14px;margin:4px 0 12px">Pick it up from Cup &amp; Crust, Saida. We'll have it ready.</p>`}
+      <button class="pin ${geo ? 'got' : ''}" type="button" id="pinBtn">${geo ? 'Location pinned ✓' : 'Share my exact location'}</button>` : `<p class="pick">Collect from Cup &amp; Crust, Saida. We will have it ready for you.</p>`}
       <label class="field"><span>Note</span><textarea id="fNote" rows="2" maxlength="200" placeholder="Anything else?">${esc(form.note)}</textarea></label>
     </div>`;
   foot.innerHTML = `<div class="tot"><span>Total</span><span>${money(total())}</span></div><p class="ferr" id="fErr"></p>
@@ -257,12 +218,12 @@ $('#dbody').addEventListener('click', e => {
 });
 function pinLocation() {
   const b = $('#pinBtn');
-  if (!navigator.geolocation) return toast('Location not available, type it instead');
-  b.textContent = '📍 Finding you…'; b.disabled = true;
+  if (!navigator.geolocation) return toast('Please type your address');
+  b.textContent = 'Locating…'; b.disabled = true;
   navigator.geolocation.getCurrentPosition(p => {
     geo = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) };
-    b.disabled = false; b.classList.add('got'); b.textContent = '📍 Location pinned ✓'; toast('Pinned. The driver will see it');
-  }, () => { b.disabled = false; b.textContent = '📍 Pin my exact location'; toast("Couldn't get your location, type it instead"); }, { enableHighAccuracy: true, timeout: 10000 });
+    b.disabled = false; b.classList.add('got'); b.textContent = 'Location pinned ✓'; toast('Location added');
+  }, () => { b.disabled = false; b.textContent = 'Share my exact location'; toast('Please type your address'); }, { enableHighAccuracy: true, timeout: 10000 });
 }
 function lbPhone(v) {
   let d = v.replace(/\D/g, '');
@@ -284,15 +245,15 @@ function send() {
   else if (how === 'delivery' && addr.length < 6 && !geo) { err = 'Tell us where to bring it (or pin your location).'; bad = 'fAddr'; }
   $('#fErr').textContent = err;
   if (err) { $('#' + bad).classList.add('bad'); $('#' + bad).focus(); return; }
-  const lines = cart.map(l => `• ${l.qty} × ${l.name}${l.note ? ' (' + l.note + ')' : ''} — ${money(l.unit * l.qty)}`).join('\n');
-  const where = how === 'delivery' ? `🛵 Delivery\n📍 ${addr || '(see pin)'}${geo ? `\n🗺️ https://maps.google.com/?q=${geo.lat},${geo.lng}` : ''}` : '🏃 Pickup';
+  const lines = cart.map(l => `${l.qty} × ${l.name}${l.note ? ' (' + l.note + ')' : ''} — ${money(l.unit * l.qty)}`).join('\n');
+  const where = how === 'delivery' ? `Delivery to: ${addr || '(see location)'}${geo ? `\nLocation: https://maps.google.com/?q=${geo.lat},${geo.lng}` : ''}` : 'Pickup from Cup & Crust';
   const pretty = phone.length === 8 ? phone.replace(/^(\d{2})(\d{3})(\d{3})$/, '$1 $2 $3') : phone.replace(/^(\d)(\d{3})(\d{3})$/, '0$1 $2 $3');
-  const msg = `☕ New order — Cup & Crust\n\n${where}\n👤 ${name} · ${pretty}\n\n${lines}\n\n💵 Total: ${money(total())}${note ? `\n📝 ${note}` : ''}`;
+  const msg = `New order — Cup & Crust\n\n${lines}\n\nTotal: ${money(total())}\n\n${where}\nName: ${name}\nPhone: ${pretty}${note ? `\nNote: ${note}` : ''}`;
   const waUrl = C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}` : '';
   step = 'done';
-  $('#dbody').innerHTML = `<div class="done"><img src="assets/img/logo.webp" alt=""><p class="big">Order's on its way to us!</p>
-    <p style="margin-top:6px;color:var(--muted)">${waUrl ? 'Opening WhatsApp with your order typed out. Just hit send.' : ''}</p>
-    ${waUrl ? '' : '<div class="demo">Demo mode: nothing was sent. This is the exact message Cup &amp; Crust would get on WhatsApp.</div>'}
+  $('#dbody').innerHTML = `<div class="done"><img src="assets/img/logo.webp" alt=""><p class="big">Thank you, ${esc(name.split(' ')[0])}.</p>
+    <p style="margin-top:6px;color:var(--muted)">${waUrl ? 'WhatsApp is opening with your order. Press send to confirm.' : ''}</p>
+    ${waUrl ? '' : '<div class="demo">Concept demo: nothing was sent. This is the exact message Cup &amp; Crust would receive on WhatsApp.</div>'}
     <pre class="wamsg">${esc(msg)}</pre></div>`;
   $('#dfoot').innerHTML = (waUrl ? `<a class="cta wa" href="${waUrl}" target="_blank" rel="noopener">${WA_SVG}Open WhatsApp</a>` : '') + `<button class="cta ghost" type="button" id="againBtn">Start a new order</button>`;
   $('#againBtn').onclick = () => { cart = []; geo = null; save(); step = 'cart'; closeCart(); };

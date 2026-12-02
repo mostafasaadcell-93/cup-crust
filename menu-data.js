@@ -31,19 +31,19 @@ window.CC = {
    "id": "breakfast",
    "name": "Breakfast",
    "icon": "🥐",
-   "tag": "Fresh crusts from the oven, every morning"
+   "tag": "From the oven, every morning"
   },
   {
    "id": "pizza",
    "name": "Pizza",
    "icon": "🍕",
-   "tag": "Stretchy, loaded and straight from the oven"
+   "tag": "Hand-stretched, baked to order"
   },
   {
    "id": "salads",
    "name": "Salads",
    "icon": "🥗",
-   "tag": "Fresh, healthy, delicious"
+   "tag": "Fresh, made daily"
   },
   {
    "id": "dessert",
@@ -55,37 +55,37 @@ window.CC = {
    "id": "hot",
    "name": "Hot Drinks",
    "icon": "☕",
-   "tag": "Brewed slow, served warm"
+   "tag": "Brewed slowly"
   },
   {
    "id": "cold",
    "name": "Cold Drinks",
    "icon": "🥤",
-   "tag": "Chilled, blended & squeezed"
+   "tag": "Fresh & chilled"
   },
   {
    "id": "iced",
    "name": "Iced Coffee",
    "icon": "🧊",
-   "tag": "Ice-cold coffee & tea"
+   "tag": "Coffee & tea over ice"
   },
   {
    "id": "latte",
    "name": "Latte",
    "icon": "🥛",
-   "tag": "Silky milk, double shot"
+   "tag": "Double shot, steamed milk"
   },
   {
    "id": "frappe",
    "name": "Frappé",
    "icon": "🍨",
-   "tag": "Blended, iced, topped"
+   "tag": "Blended over ice"
   },
   {
    "id": "hookah",
    "name": "Hookah",
    "icon": "💨",
-   "tag": "Dine-in only"
+   "tag": "Moassal & Ajami"
   }
  ],
  "items": [
