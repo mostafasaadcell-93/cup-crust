@@ -13,10 +13,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/img/a-sip.webp">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
-<link rel="modulepreload" href="assets/vendor/three.module.min.js">
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<link rel="stylesheet" href="styles.css?v=3">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cc-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body>
@@ -39,10 +38,6 @@
   <p class="i-tag">Sip · Slice · Socialize</p>
 </div>
 
-<div id="bg"></div>
-<div id="glow"></div>
-<canvas id="stage" aria-hidden="true"></canvas>
-
 <header class="top" id="top">
   <a class="brand" href="#hero" aria-label="Cup & Crust home"><img src="assets/img/logo.webp" alt="" width="38" height="38"><span>Cup <em>&amp;</em> Crust</span></a>
   <nav class="nav">
@@ -52,53 +47,82 @@
 </header>
 
 <main>
-  <section id="hero" class="scene" data-theme="dark">
-    <div class="copy hero-in">
-      <p class="label">Resto Café — Saida, Lebanon</p>
-      <h1 class="h-hero"><span class="w">Sip.</span> <span class="w">Slice.</span> <span class="w"><em>Socialize.</em></span></h1>
-      <p class="lede">Specialty coffee, oven-fresh crusts and pizza, and a table that is always worth staying at.</p>
-      <div class="ctas"><a class="btn btn-solid" href="#menu">Order now</a><a class="btn btn-text" href="#sip">Discover <span aria-hidden="true">↓</span></a></div>
+<div class="film">
+  <section id="hero" class="shot s-hero" data-theme="dark">
+    <div class="shot-in">
+      <div class="copy hero-copy">
+        <p class="label">Resto Café — Saida, Lebanon</p>
+        <h1 class="h-hero"><span class="w">Sip.</span> <span class="w">Slice.</span> <span class="w"><em>Socialize.</em></span></h1>
+        <p class="lede">Specialty coffee, oven-fresh crusts and pizza, and a table that is always worth staying at.</p>
+        <div class="ctas"><a class="btn btn-solid" href="#menu">Order now</a><a class="btn btn-text" href="#sip">Discover <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="arch-wrap">
+        <div class="arch-line" aria-hidden="true"></div>
+        <div class="arch">
+          <img class="sl on" src="assets/img/a-sip.webp" alt="Croissant with chocolate and coffee" width="900" height="1200">
+          <img class="sl" src="assets/img/a-slice.webp" alt="Pizza from the oven" width="562" height="750">
+          <img class="sl" src="assets/img/a-social.webp" alt="Dessert tray" width="855" height="1140">
+        </div>
+        <p class="arch-cap" aria-hidden="true"><span class="on">Sip</span><span>Slice</span><span>Socialize</span></p>
+      </div>
     </div>
-    <div class="scroll-cue"><span></span></div>
+    <div class="shade"></div>
   </section>
 
-  <section id="sip" class="scene" data-theme="dark">
-    <div class="copy">
-      <p class="label"><span class="num">I</span>Sip</p>
-      <h2>Brewed slowly.<br><em>Served properly.</em></h2>
-      <p class="txt">Espresso, Turkish rakwe, karak and ten house lattes, each made to order and best with a warm crust.</p>
-      <ul class="sig" data-ids="94,88,57,43"></ul>
+  <section id="sip" class="shot s-sip" data-theme="dark">
+    <div class="shot-in">
+      <figure class="photo"><img src="assets/img/s-sip.webp" alt="Croissant filled with chocolate next to a coffee" loading="lazy" width="1284" height="1284"></figure>
+      <figure class="inset in-sip"><img src="assets/menu/94.webp" alt="" loading="lazy" width="480" height="300"><figcaption>Spanish Latte</figcaption></figure>
+      <div class="copy">
+        <p class="label"><span class="num">I</span>Sip</p>
+        <h2>Brewed slowly.<br><em>Served properly.</em></h2>
+        <p class="txt">Espresso, Turkish rakwe, karak and ten house lattes, each made to order and best with a warm crust.</p>
+        <ul class="sig" data-ids="94,88,57,43"></ul>
+      </div>
     </div>
+    <div class="shade"></div>
   </section>
 
-  <section id="slice" class="scene" data-theme="dark">
-    <div class="copy">
-      <p class="label"><span class="num">II</span>Slice</p>
-      <h2>Stretched by hand.<br><em>Baked to order.</em></h2>
-      <p class="txt">Sixteen pizzas, from a classic Margherita to Shrimp Dynamite and our Cheesy Truffle.</p>
-      <ul class="sig" data-ids="23,18,11,20"></ul>
+  <section id="slice" class="shot s-slice" data-theme="dark">
+    <div class="shot-in">
+      <p class="giant" aria-hidden="true">Slice</p>
+      <div class="pz" aria-hidden="true"><div class="pz-sh"></div><div class="pz-spin"><img src="assets/img/pizza.webp" alt="" width="1024" height="1024"></div></div>
+      <figure class="inset in-slice"><img src="assets/img/g-pizzaheld.webp" alt="" loading="lazy" width="1180" height="690"><figcaption>From the oven</figcaption></figure>
+      <div class="copy">
+        <p class="label"><span class="num">II</span>Slice</p>
+        <h2>Stretched by hand.<br><em>Baked to order.</em></h2>
+        <p class="txt">Sixteen pizzas, from a classic Margherita to Shrimp Dynamite and our Cheesy Truffle.</p>
+        <ul class="sig" data-ids="23,18,11,20"></ul>
+      </div>
     </div>
+    <div class="shade"></div>
   </section>
 
-  <section id="social" class="scene" data-theme="dark">
-    <div class="copy">
-      <p class="label"><span class="num">III</span>Socialize</p>
-      <h2 class="writes" data-text="Timeless taste,|freshly made."></h2>
-      <p class="txt">Crepes, lazy cake and warm cinnamon rolls, with hookah for the table. Stay as long as you like.</p>
-      <ul class="sig" data-ids="36,41,39,107"></ul>
+  <section id="social" class="shot s-social" data-theme="dark">
+    <div class="shot-in">
+      <div class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="tr" aria-hidden="true"><div class="tr-bob"><img src="assets/img/tray.webp" alt="" width="1200" height="776"></div></div>
+      <figure class="inset in-social"><img src="assets/img/g-muffins.webp" alt="" loading="lazy" width="900" height="900"><figcaption>Baked daily</figcaption></figure>
+      <div class="copy">
+        <p class="label"><span class="num">III</span>Socialize</p>
+        <h2 class="writes" data-text="Timeless taste,|freshly made."></h2>
+        <p class="txt">Crepes, lazy cake and warm cinnamon rolls, with hookah for the table. Stay as long as you like.</p>
+        <ul class="sig" data-ids="36,41,39,107"></ul>
+      </div>
     </div>
+    <div class="shade"></div>
   </section>
+</div>
 
   <section id="feed" data-theme="light">
     <div class="wrap">
       <div class="sec-head"><p class="label">@cup_crust</p><h2>From our <em>table</em></h2></div>
       <div class="mosaic">
         <a class="tile t-wide" href="#menu" data-cat="pizza"><img src="assets/img/g-pizzaheld.webp" alt="Pizza at Cup & Crust" loading="lazy"><span>Pizza</span></a>
-        <a class="tile t-tall" href="#menu" data-cat="pizza"><img src="assets/img/g-pizzamode.webp" alt="Pizza on a wooden board" loading="lazy"><span>From the oven</span></a>
         <a class="tile" href="#menu" data-cat="hot"><img src="assets/img/g-croissant.webp" alt="Croissant with chocolate and coffee" loading="lazy"><span>Coffee</span></a>
         <a class="tile" href="#menu" data-cat="salads"><img src="assets/img/g-salads.webp" alt="Fresh salads" loading="lazy"><span>Salads</span></a>
         <a class="tile" href="#menu" data-cat="dessert"><img src="assets/img/g-muffins.webp" alt="Chocolate chunk muffin" loading="lazy"><span>Bakery</span></a>
-        <a class="tile t-wide2" href="#menu" data-cat="dessert"><img src="assets/img/g-tray.webp" alt="Dessert tray" loading="lazy"><span>Desserts</span></a>
+        <a class="tile" href="#menu" data-cat="dessert"><img src="assets/img/g-tray.webp" alt="Dessert tray" loading="lazy"><span>Desserts</span></a>
       </div>
     </div>
   </section>
@@ -147,8 +171,7 @@
 </aside>
 <div id="toast" role="status"></div>
 
-<script src="menu-data.js?v=2"></script>
-<script src="app.js?v=2"></script>
-<script type="module" src="assets/stage.js?v=2"></script>
+<script src="menu-data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
