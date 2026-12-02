@@ -281,9 +281,9 @@ function main() {
   /* =================================== camera poses =================================== */
   const P = (t, d, base, fit, lx = 1, ly = 0) => ({ t: new THREE.Vector3(...t), d: new THREE.Vector3(...d).normalize(), base, fit, lx, ly });
   const POSE = {
-    sipHero: P([CUP.position.x, .42, CUP.position.z], [0, .3, 1], 4.4, 2.5, 1, -.22),
+    sipHero: P([CUP.position.x, .42, CUP.position.z], [0, .3, 1], 4.4, 3.0, 1, -.2),
     sipBoard: P([-.3, 0, .1], [.1, 1.5, 1], 6.6, 4.4, 1, .16),
-    slFront: P([0, 0, 0], [0, .06, 1], 7.6, 4.5, 1, .17),
+    slFront: P([0, 0, 0], [0, .06, 1], 7.6, 5.1, 1, .17),
     slTop: P([.15, .3, 1.05], [.25, 1.0, 1], 5.8, 2.5, 1, .16),
     soA: P([0, .55, 0], [0, .12, 1], 6.8, 4.2, .9, .12),
     soB: P([0, .45, 0], [.22, .2, 1], 5.7, 4.0, .9, .12)
@@ -307,11 +307,21 @@ function main() {
     M.slT = s2.offsetTop; M.slLen = s2.offsetHeight - M.vh;
     M.soT = s3.offsetTop; M.soLen = s3.offsetHeight - M.vh;
     M.end = s3.offsetTop + s3.offsetHeight;
+    // phones: park the hero cup in the free space under the hero buttons
+    const ctas = document.querySelector('#hero .ctas');
+    if (ctas && Hh && W / Hh < 1) {
+      const btm = ctas.getBoundingClientRect().bottom + scrollY;
+      const avail = Math.max(140, M.vh - btm - 12);
+      const cupPx = Math.min(W * .64, avail * 1.35);
+      POSE.sipHero.fit = 1.7 * W / cupPx;
+      POSE.sipHero.ly = .5 - (btm + 8 + avail * .52) / Hh;
+    }
   }
   let W = 0, Hh = 0;
   function resize() {
-    const w = innerWidth, h = innerHeight;
-    if (w === W && coarse && Math.abs(h - Hh) < 160) { measure(); return; }
+    // canvas is sized to the large viewport (100lvh), so Safari's bars moving never stretch it
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    if (w === W && h === Hh) { measure(); return; }
     W = w; Hh = h;
     renderer.setSize(w, h, false);
     cam.aspect = w / h; cam.updateProjectionMatrix();

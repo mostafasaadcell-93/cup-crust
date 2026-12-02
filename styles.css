@@ -19,7 +19,7 @@ em{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:0}
 #bg{position:fixed;inset:0;z-index:-3;background:var(--green);transition:none}
 #glow{position:fixed;inset:0;z-index:-2;opacity:0;pointer-events:none;
   background:radial-gradient(60% 45% at 50% 85%,rgba(226,169,59,.42),transparent 70%),radial-gradient(70% 60% at 50% 10%,rgba(29,96,88,.55),transparent 70%)}
-#stage{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+#stage{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;display:block}
 html.no3d #stage{display:none}
 
 /* ---------- header ---------- */
@@ -268,7 +268,7 @@ html.seen #intro{display:none}
   :root{--hh:64px}
   .brand span{font-size:17px}
   .brand img{width:36px;height:36px}
-  #hero{justify-content:flex-start;padding-top:calc(var(--hh) + 26px)}
+  #hero{justify-content:flex-start;padding-top:calc(var(--hh) + 14px)}
   .h-hero{font-size:clamp(54px,17vw,80px);margin:12px 0 14px}
   .h-hero .w3{-webkit-text-stroke:1.5px var(--cream)}
   .lede{font-size:15.5px;max-width:330px}
@@ -315,4 +315,9 @@ html.seen #intro{display:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .v-logo,.scroll-cue span{animation:none}
+}
+@media (max-width:640px) and (max-height:620px){
+  #hero .lede{display:none}
+  .h-hero{font-size:clamp(46px,14vw,64px);margin:8px 0 6px}
+  .ctas{margin-top:14px}
 }
